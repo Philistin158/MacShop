@@ -5,31 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Product extends Model
-{
-    use HasFactory;
-
-    protected $fillable = [
-        'category_id',
-        'name',
-        'description',
-        'price',
-        'image_path'
-    ];
-
-    /**
-     * Relation N:1 avec Category
-     */
-    public function category()
-    {
-        return $this->belongsTo(Category::class);
-    }
-
-    /**
-     * Relation 1:N avec Comment
-     */
-    public function comments()
-    {
-        return $this->hasMany(Comment::class);
-    }
+class Product extends Model {
+protected $fillable = [
+    'category_id', 
+    'name', 
+    'slug', 
+    'description', 
+    'price', 
+    'stock_quantity', 
+    'image_url', // Mis à jour ici
+    'is_active'
+];
+    public function category() { return $this->belongsTo(Category::class); }
+    public function reviews() { return $this->hasMany(Review::class); }
 }

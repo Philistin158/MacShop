@@ -11,13 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Dans la méthode public function up(): void
-Schema::create('comments', function (Blueprint $table) {
+Schema::create('categories', function (Blueprint $table) {
     $table->id();
-    // Clé étrangère vers la table products
-    $table->foreignId('product_id')->constrained()->onDelete('cascade');
-    $table->string('author_name'); // Nom du visiteur (non-authentifié)
-    $table->text('content');
+    $table->string('name');
+    $table->string('slug')->unique(); // Pour des URLs propres (ex: /macbook-pro)
+    $table->string('image')->nullable();
     $table->timestamps();
 });
     }
@@ -27,6 +25,6 @@ Schema::create('comments', function (Blueprint $table) {
      */
     public function down(): void
     {
-        Schema::dropIfExists('comments');
+        Schema::dropIfExists('categories');
     }
 };

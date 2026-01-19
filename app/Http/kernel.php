@@ -36,6 +36,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            
         ],
 
         'api' => [
@@ -62,6 +63,7 @@ class Kernel extends HttpKernel
 
         // VOS AJOUTS DE MIDDLEWARE DOIVENT ÊTRE ICI
         // C'EST LA LIGNE CRUCIALE POUR RÉGLER L'ERREUR 'Target class [Is_admin] does not exist'
-        'is_admin' => \App\Http\Middleware\IsAdmin::class,
+        'admin' => \App\Http\Middleware\AdminMiddleware::class,
+        'client' => \App\Http\Middleware\ClientMiddleware::class,
     ];
 }

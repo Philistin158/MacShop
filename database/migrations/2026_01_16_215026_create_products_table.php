@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Dans la méthode public function up(): void
 Schema::create('products', function (Blueprint $table) {
     $table->id();
-    // Clé étrangère vers la table categories
     $table->foreignId('category_id')->constrained()->onDelete('cascade');
     $table->string('name');
     $table->text('description');
-    $table->decimal('price', 8, 2); // Format 999999.99 pour le prix
-    $table->string('image_path')->nullable(); // Chemin de l'image
+    $table->decimal('price', 10, 2); // 10 chiffres au total, 2 après la virgule
+    $table->integer('stock_quantity')->default(0);
+    $table->string('image_url')->nullable();
+    $table->boolean('is_active')->default(true);
     $table->timestamps();
 });
     }

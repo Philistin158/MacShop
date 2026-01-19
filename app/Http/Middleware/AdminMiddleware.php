@@ -8,12 +8,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
-    public function handle(Request $request, Closure $next): Response
-    {
-         if (!auth()->check() || auth()->user()->is_admin != 1) {
-            abort(403, 'Accès réservé à l’administrateur');
-        }
+public function handle($request, Closure $next)
+{
+   if (!auth()->check() || auth()->user()->role !== 'admin') {
+    return redirect()->route('client.dashboard');
+}
 
-        return $next($request);
-    }
+    return $next($request);
+}
+
 }
